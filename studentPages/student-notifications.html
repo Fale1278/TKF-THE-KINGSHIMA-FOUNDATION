@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - The Kingshima Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a2e;
+            background-image: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f5f5f5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .btn-gradient {
+            @apply px-6 py-3 font-bold text-white rounded-full bg-gradient-to-r from-blue-600 to-purple-600 transform transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-xl hover:shadow-purple-500/30 focus:outline-none focus:ring-4 focus:ring-purple-500/50;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header and Navigation -->
+    <header class="sticky top-0 z-50 bg-[#1a1a2e]/80 backdrop-blur-sm shadow-lg shadow-blue-500/10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+                <i class="fa-solid fa-crown text-purple-400"></i> Kingshima Foundation
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="courses.html" class="hover:text-purple-400 transition-colors">Courses</a>
+                <a href="mentors.html" class="hover:text-purple-400 transition-colors">View Mentors</a>
+                <a href="community.html" class="hover:text-purple-400 transition-colors">Community</a>
+                <a href="notifications.html" class="hover:text-purple-400 transition-colors">Notifications</a>
+                <a href="profile.html" class="text-xl hover:text-purple-400 transition-colors" title="Profile & Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </a>
+                <button id="logout-btn" class="btn-gradient text-sm">Logout</button>
+            </div>
+            <button id="hamburger-btn" class="md:hidden text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-[#16213e]/95 backdrop-blur-lg">
+            <div class="flex flex-col items-center space-y-6 py-8">
+                <a href="courses.html" class="text-lg">Courses</a>
+                <a href="mentors.html" class="text-lg">View Mentors</a>
+                <a href="community.html" class="text-lg">Community</a>
+                <a href="notifications.html" class="text-lg">Notifications</a>
+                <a href="profile.html" class="text-lg">Profile & Settings</a>
+                <button id="logout-mobile-btn" class="btn-gradient mt-4">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-20 px-6 container mx-auto">
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 fade-in-up">Your Notifications</h1>
+            <p class="text-lg md:text-xl text-gray-300 fade-in-up" style="transition-delay: 200ms;">Stay up-to-date with new assignments, messages, and community updates.</p>
+        </div>
+
+        <div class="w-full max-w-4xl mx-auto space-y-6 fade-in-up">
+            <div class="notification-item bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-semibold text-lg text-blue-400">New Assignment Due</h3>
+                    <span class="text-sm text-gray-500">2 hours ago</span>
+                </div>
+                <p class="text-gray-300">A new assignment has been posted for "Full-Stack Web Development."</p>
+            </div>
+            <div class="notification-item bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl shadow-lg" style="transition-delay: 150ms;">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-semibold text-lg text-blue-400">Community Post Reply</h3>
+                    <span class="text-sm text-gray-500">5 hours ago</span>
+                </div>
+                <p class="text-gray-300">John Doe replied to your post on the community forum.</p>
+            </div>
+            <div class="notification-item bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl shadow-lg" style="transition-delay: 300ms;">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-semibold text-lg text-blue-400">Mentor Message</h3>
+                    <span class="text-sm text-gray-500">Yesterday</span>
+                </div>
+                <p class="text-gray-300">You have a new message from Jane Smith.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-center py-8 px-6">
+        <p>&copy; 2025 The Kingshima Foundation. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const logoutBtn = document.getElementById('logout-btn');
+        const logoutMobileBtn = document.getElementById('logout-mobile-btn');
+
+        if (hamburgerBtn && mobileMenu) {
+            hamburgerBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Logout Function
+        const logout = () => {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        };
+
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', logout);
+        }
+        if (logoutMobileBtn) {
+            logoutMobileBtn.addEventListener('click', logout);
+        }
+
+        // Scroll-triggered Fade-in Animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

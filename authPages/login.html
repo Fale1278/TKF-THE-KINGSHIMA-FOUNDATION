@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - The Kingshima Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a2e;
+            background-image: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f5f5f5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .btn-gradient {
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            border-radius: 9999px;
+            background-image: linear-gradient(to right, #2563eb, #9333ea);
+            transform: scale(1);
+            transition-property: all;
+            transition-duration: 300ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(147, 51, 234, 0.3), 0 4px 6px -2px rgba(147, 51, 234, 0.05);
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div class="w-full max-w-md mx-auto bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-2xl shadow-blue-500/20 p-8 fade-in-up">
+        <div class="text-center mb-8">
+            <a href="index.html" class="flex items-center justify-center gap-2 text-2xl font-bold">
+                <i class="fa-solid fa-crown text-purple-400"></i> Kingshima Foundation
+            </a>
+            <p class="text-gray-400 mt-2">Login to your student account.</p>
+        </div>
+        
+        <form id="login-form" class="space-y-6">
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-300">Username</label>
+                <input type="text" id="username" required class="mt-1 block w-full bg-gray-700/50 border border-gray-600 rounded-md shadow-sm py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                <span id="username-error" class="text-xs text -red-400 mt-1 block"></span>
+            </div>
+            <div>
+                <label for="password" class=" text-sm font-medium text-gray-300">Password</label> <a href="" class="text-purple-400 text-sm font-medium ">Forgot Password?</a>
+                <input type="password" id="password" required class="mt-1 block w-full bg-gray-700/50 border border-gray-600 rounded-md shadow-sm py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                <span id="password-error" class="text-xs text-red-400 mt-1 block"></span>
+            </div>
+
+            <p id="message-display" class="text-sm text-center"></p>
+            
+            <div class="pt-4">
+                <button type="submit" class="btn-gradient w-full">Sign In</button>
+            </div>
+            <p class="text-sm text-center text-gray-400">Don't have an account? <a href="register.html" class="font-medium text-purple-400 hover:underline">Register</a></p>
+        </form>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElement = document.querySelector('.fade-in-up');
+            if (animatedElement) {
+                animatedElement.classList.add('is-visible');
+            }
+        });
+
+        const clearErrors = () => {
+            document.getElementById('username-error').textContent = '';
+            document.getElementById('password-error').textContent = '';
+            document.getElementById('message-display').textContent = '';
+            document.getElementById('message-display').className = 'text-sm text-center';
+        };
+
+        document.getElementById('login-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageDisplay = document.getElementById('message-display');
+            
+            clearErrors();
+
+            if (!username || !password) {
+                messageDisplay.textContent = "Please fill in all fields.";
+                messageDisplay.classList.add('text-red-400');
+                return;
+            }
+
+            try {
+                const tokenResponse = await fetch('http://127.0.0.1:8000/api/token/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password }),
+                });
+
+                const tokenResult = await tokenResponse.json();
+
+                if (!tokenResponse.ok) {
+                    messageDisplay.textContent = tokenResult.detail || "Login failed. Please check your credentials.";
+                    messageDisplay.classList.add('text-red-400');
+                    return;
+                }
+
+                const accessToken = tokenResult.access;
+
+                // FIX: Removed '/auth/' from the URL to match the backend configuration
+                const userResponse = await fetch('http://127.0.0.1:8000/api/user-profile/', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                });
+                
+                const userResult = await userResponse.json();
+
+                if (!userResponse.ok) {
+                    messageDisplay.textContent = userResult.detail || "Login successful, but could not retrieve user data.";
+                    messageDisplay.classList.add('text-yellow-400');
+                    console.error("Failed to fetch user profile:", userResult);
+                    return; 
+                }
+
+                localStorage.removeItem('studentToken');
+                localStorage.removeItem('mentorToken');
+                localStorage.removeItem('adminToken');
+                localStorage.removeItem('refreshToken');
+                localStorage.setItem('refreshToken', tokenResult.refresh);
+
+                const userRole = userResult.role;
+                
+                if (userRole === 'admin') {
+                    localStorage.setItem('adminToken', accessToken);
+                    window.location.href = 'admin_dashboard.html';
+                } else if (userRole === 'mentor') {
+                    localStorage.setItem('mentorToken', accessToken);
+                    window.location.href = 'mentor_dashboard.html';
+                } else {
+                    localStorage.setItem('studentToken', accessToken);
+                    window.location.href = 'student_dashboard.html';
+                }
+
+                messageDisplay.textContent = "Login successful! Redirecting...";
+                messageDisplay.classList.add('text-green-400');
+
+            } catch (error) {
+                console.error('Fetch error:', error);
+                messageDisplay.textContent = "An error occurred. Please check your network and API endpoint.";
+                messageDisplay.classList.add('text-red-400');
+            }
+        });
+    </script>
+</body>
+</html>

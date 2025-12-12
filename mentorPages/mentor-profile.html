@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - The Kingshima Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+   <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a2e;
+            background-image: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f5f5f5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .btn-gradient {
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            border-radius: 9999px;
+            background-image: linear-gradient(to right, #2563eb, #9333ea);
+            transform: scale(1);
+            transition-property: all;
+            transition-duration: 300ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(147, 51, 234, 0.3), 0 4px 6px -2px rgba(147, 51, 234, 0.05);
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+
+</head>
+<body class="overflow-x-hidden">
+
+    <header class="sticky top-0 z-50 bg-[#1a1a2e]/80 backdrop-blur-sm shadow-lg shadow-blue-500/10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+                <i class="fa-solid fa-crown text-purple-400"></i> Kingshima Foundation
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="student-dashboard.html" class="hover:text-purple-400 transition-colors">Dashboard</a>
+                <a href="courses.html" class="hover:text-purple-400 transition-colors">Courses</a>
+                <a href="mentors.html" class="hover:text-purple-400 transition-colors">View Mentors</a>
+                <a href="community.html" class="hover:text-purple-400 transition-colors">Community</a>
+                <a href="notifications.html" class="hover:text-purple-400 transition-colors">Notifications</a>
+                <a href="profile.html" class="text-xl hover:text-purple-400 transition-colors" title="Profile & Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </a>
+                <button id="logout-btn" class="btn-gradient text-sm">Logout</button>
+            </div>
+            <button id="hamburger-btn" class="md:hidden text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-[#16213e]/95 backdrop-blur-lg">
+            <div class="flex flex-col items-center space-y-6 py-8">
+                <a href="student-dashboard.html" class="hover:text-purple-400 transition-colors">Dashboard</a>
+                <a href="courses.html" class="text-lg">Courses</a>
+                <a href="mentors.html" class="text-lg">View Mentors</a>
+                <a href="community.html" class="text-lg">Community</a>
+                <a href="notifications.html" class="text-lg">Notifications</a>
+                <a href="profile.html" class="text-lg">Profile & Settings</a>
+                <button id="logout-mobile-btn" class="btn-gradient mt-4">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-20 px-6 container mx-auto">
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 fade-in-up">Your Profile</h1>
+            <p class="text-lg md:text-xl text-gray-300 fade-in-up" style="transition-delay: 200ms;">Update your personal details and settings.</p>
+        </div>
+
+        <div class="w-full max-w-2xl mx-auto space-y-8">
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl shadow-lg fade-in-up">
+                <h2 class="text-2xl font-bold text-purple-400 mb-4">Profile Information</h2>
+                <div class="text-center space-y-4">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden bg-gray-700 flex items-center justify-center border-4 border-purple-500">
+                        <i id="profile-icon" class="fa-solid fa-user-circle text-7xl text-gray-400"></i>
+                        <img id="profile-image" class="hidden w-full h-full object-cover" src="" alt="Profile Picture">
+                    </div>
+                    <label for="profile-picture-input" class="cursor-pointer font-semibold text-sm text-white bg-purple-600 hover:bg-purple-700 transition px-4 py-2 rounded-lg inline-block">
+                        Change Picture
+                    </label>
+                    <input type="file" id="profile-picture-input" class="hidden" accept="image/*">
+                </div>
+                
+                <form id="profile-form" class="space-y-6">
+                    <div>
+                        <label for="profile-username" class="block text-sm font-medium text-gray-300">Username</label>
+                        <input type="text" id="profile-username" required class="mt-1 block w-full bg-gray-700/50 border border-gray-600 rounded-md shadow-sm py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                    </div>
+                    <div>
+                        <label for="profile-email" class="block text-sm font-medium text-gray-300">Email</label>
+                        <input type="email" id="profile-email" disabled class="mt-1 block w-full bg-gray-700/50 border border-gray-600 rounded-md shadow-sm py-3 px-4 text-gray-500 focus:outline-none">
+                    </div>
+                    <div class="pt-4">
+                        <button type="submit" class="btn-gradient">Save Changes</button>
+                    </div>
+                    <div id="status-message" class="text-center text-sm mt-4"></div>
+                </form>
+            </div>
+
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl shadow-lg fade-in-up">
+                <h2 class="text-2xl font-bold text-red-400 mb-4">Delete Profile</h2>
+                <p class="text-gray-300 mb-4">Permanently delete your account and all associated data. This action cannot be undone.</p>
+                <button id="delete-profile-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-full transition-colors">Delete Profile</button>
+            </div>
+            
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-center py-8 px-6">
+        <p>&copy; 2025 The Kingshima Foundation. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:8000/api/';
+        const token = localStorage.getItem('userToken');
+
+        // Check for token on page load
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        const logout = () => {
+            localStorage.removeItem('userToken');
+            window.location.href = 'login.html';
+        };
+
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const logoutBtnNav = document.getElementById('logout-btn');
+        const logoutMobileBtnNav = document.getElementById('logout-mobile-btn');
+        const deleteProfileBtn = document.getElementById('delete-profile-btn');
+        const profileForm = document.getElementById('profile-form');
+        const statusMessage = document.getElementById('status-message');
+
+        const profileUsernameInput = document.getElementById('profile-username');
+        const profileEmailInput = document.getElementById('profile-email');
+        const profileImageElement = document.getElementById('profile-image');
+        const profileIconElement = document.getElementById('profile-icon');
+        const profilePictureInput = document.getElementById('profile-picture-input');
+
+        if (hamburgerBtn && mobileMenu) {
+            hamburgerBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        if (logoutBtnNav) {
+            logoutBtnNav.addEventListener('click', logout);
+        }
+        if (logoutMobileBtnNav) {
+            logoutMobileBtnNav.addEventListener('click', logout);
+        }
+
+        const showStatusMessage = (message, isSuccess = true) => {
+            statusMessage.textContent = message;
+            statusMessage.className = `text-center font-semibold mt-4 ${isSuccess ? 'text-green-400' : 'text-red-400'}`;
+            setTimeout(() => statusMessage.textContent = '', 5000);
+        };
+
+        // Fetch user data and populate form on load
+        const fetchUserData = async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}user-profile/`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const userData = await response.json();
+                    profileUsernameInput.value = userData.username;
+                    profileEmailInput.value = userData.email;
+                    
+                    // NEW: Display the existing profile picture
+                    if (userData.profile_picture) {
+                        profileImageElement.src = userData.profile_picture;
+                        profileImageElement.classList.remove('hidden');
+                        profileIconElement.classList.add('hidden');
+                    } else {
+                        profileImageElement.classList.add('hidden');
+                        profileIconElement.classList.remove('hidden');
+                    }
+
+                } else if (response.status === 401) {
+                    logout();
+                } else {
+                    console.error('Failed to fetch user data:', response.statusText);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        };
+
+        // Handle username update form submission
+        profileForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const newUsername = profileUsernameInput.value;
+            try {
+                const response = await fetch(`${API_BASE_URL}user-profile/`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ username: newUsername })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    showStatusMessage('Username updated successfully!');
+                } else {
+                    const errorMsg = data.username ? data.username[0] : 'Failed to update username.';
+                    showStatusMessage(errorMsg, false);
+                }
+            } catch (error) {
+                showStatusMessage('An error occurred. Please check your network.', false);
+                console.error('Update error:', error);
+            }
+        });
+
+        // NEW: Handle profile picture file selection and upload
+        profilePictureInput.addEventListener('change', async (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('profile_picture', file);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}user-profile/`, {
+                    method: 'PATCH',
+                    headers: {
+                        // The 'Content-Type' header is not needed for FormData; the browser sets it automatically.
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    profileImageElement.src = data.profile_picture;
+                    profileImageElement.classList.remove('hidden');
+                    profileIconElement.classList.add('hidden');
+                    showStatusMessage('Profile picture updated successfully!');
+                } else {
+                    const errorMsg = data.profile_picture ? data.profile_picture[0] : 'Failed to upload image.';
+                    showStatusMessage(errorMsg, false);
+                }
+            } catch (error) {
+                showStatusMessage('An error occurred during upload. Please check your network.', false);
+                console.error('Upload error:', error);
+            }
+        });
+
+        // Handle profile deletion
+        deleteProfileBtn.addEventListener('click', async () => {
+            const confirmation = window.confirm("Are you sure you want to delete your profile? This action is permanent and cannot be undone.");
+
+            if (confirmation) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}user-profile/`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+
+                    if (response.status === 204) {
+                        alert('Your profile has been successfully deleted.');
+                        logout();
+                    } else if (response.status === 401) {
+                        logout();
+                    } else {
+                        const errorData = await response.json();
+                        alert(`Failed to delete profile: ${errorData.detail || 'An unknown error occurred.'}`);
+                    }
+                } catch (error) {
+                    console.error('Delete error:', error);
+                    alert('An error occurred. Please check your network.');
+                }
+            }
+        });
+
+        // Trigger initial data fetch on page load
+        fetchUserData();
+        
+        // --- Fade-in Animation (as provided in your code) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
